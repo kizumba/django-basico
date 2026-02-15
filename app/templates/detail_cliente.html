@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{% load bootstrap4 %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubo Mestre</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='full' %}
+</head>
+
+<body>
+    <div class="container">
+        <h1>Detalhes do cliente <b>{{cliente.nome}}</b></h1>
+        <p><b>Nome:</b> {{cliente.cpf}}</p>
+        <p><b>CPF: </b>{{cliente.telefone}}</p>
+        <p><b>E-mail: </b>{{cliente.email}}</p>
+        <p><b>Data de Nascimento: </b>{{cliente.data_nascimento}}</p>
+        <p><b>Profissão: </b>{{cliente.profissao}}</p>
+        <p><b>Criado em: </b>{{cliente.criado_em}}</p>
+        <p><b>Atualizado em: </b>{{cliente.atualizado_em}}</p>
+        <hr>
+        <a href="{% url 'list_clientes' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+</body>
+
+</html>

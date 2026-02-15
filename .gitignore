@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+env/
+venv/
+.env
+.venv
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.whl
+
+# Django
+db.sqlite3
+media/
+static/
+local_settings.py
+
+# IDEs and OS
+.DS_Store
+.AppleDouble
+.LSOverride
+# etc. (add more as needed for your specific IDE like PyCharm's .idea/ folder)

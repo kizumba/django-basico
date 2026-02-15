@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load bootstrap4 %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubo Mestre</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='full' %}
+</head>
+
+<body>
+    <div class="container">
+        <h1>Lista de cliente</h1>
+        <hr>
+        <a href="{% url 'form_cliente' %}" class="btn btn-primary mb-3">Cadastrar novo cliente</a>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">CPF</th>
+                    <th scope="col">Telefone</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Data de Nascimento</th>
+                    <th scope="col">Profissão</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in object_list %}
+                <tr>
+                    <th scope="row">{{cliente.id}}</th>
+                    <td>{{cliente.nome}}</td>
+                    <td>{{cliente.cpf}}</td>
+                    <td>{{cliente.telefone}}</td>
+                    <td>{{cliente.email}}</td>
+                    <td>{{cliente.data_nascimento}}</td>
+                    <td>{{cliente.profissao}}</td>
+                    <td>
+                        <a href="{% url 'detail_cliente' pk=cliente.pk %}" class="btn btn-secondary btn-sm">Exibir</a>
+                        <a href="{% url 'update_cliente' pk=cliente.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                        <a href="{% url 'delete_cliente' pk=cliente.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
